@@ -280,7 +280,8 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
 
 /* RESPONSIVE */
 @media(max-width:1024px){
-  .hero-wrap,.exp-grid,.ideal-wrap,.about-wrap,.contact-wrap{grid-template-columns:1fr}
+  .hero-wrap,.exp-grid,.ideal-wrap,.about-wrap{grid-template-columns:1fr}
+  /* Removed .contact-wrap from 1024px breakpoint to keep side-by-side longer */
   .hero-card,.ideal-visual{max-width:480px}
   .exp-right{position:static}
   .about-photo{width:160px;height:160px}
@@ -290,7 +291,7 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   .nav-links,.btn-hire{display:none}
   .hamburger{display:flex}
   .courses-grid,.c-grid,.formats{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
+  .form-row,.contact-wrap{grid-template-columns:1fr} /* Added .contact-wrap here to collapse on mobile */
   .foot-in{flex-direction:column;align-items:center;text-align:center}
   .c-bottom{flex-direction:column;text-align:center}
   .c-bottom-btn{margin:0}
@@ -303,14 +304,12 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
   <div class="nav-in">
     <a href="#home" class="logo">
-      <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer" class="logo-mark">E</a>
+      <div class="logo-mark">E</div>
       <div class="logo-wrap">
         <span class="logo-name">Sudheer Depally</span>
-        <!-- ✅ CHANGED: removed Fractional CTO from nav subtitle -->
         <span class="logo-role">IT Product Leader · Agile Coach · AI Builder</span>
       </div>
     </a>
@@ -332,15 +331,14 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </nav>
 <div class="mob-nav" id="mobNav">
-  <a href="#expertise"  onclick="closeNav()">Expertise</a>
-  <a href="#training"   onclick="closeNav()">Training</a>
-  <a href="#ideal"      onclick="closeNav()">IDEAL</a>
+  <a href="#expertise" onclick="closeNav()">Expertise</a>
+  <a href="#training" onclick="closeNav()">Training</a>
+  <a href="#ideal" onclick="closeNav()">IDEAL</a>
   <a href="#consulting" onclick="closeNav()">Consulting</a>
-  <a href="#about"      onclick="closeNav()">About</a>
-  <a href="#contact"    onclick="closeNav()">Contact</a>
+  <a href="#about" onclick="closeNav()">About</a>
+  <a href="#contact" onclick="closeNav()">Contact</a>
 </div>
 
-<!-- HERO -->
 <section id="home" class="hero">
   <div class="wrap">
     <div class="hero-wrap">
@@ -350,7 +348,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
           <span class="eyebrow-text">IT Product Leader · 14 Years</span>
         </div>
         <h1 class="hero-h1 reveal d1">I build products.<br/>I lead teams.<br/>I <em>ship</em> real things.</h1>
-        <!-- ✅ CHANGED: removed Fractional CTO, added Developer back prominently -->
         <p class="hero-h1-sub reveal d2">Developer · Agile Coach · Scrum Master · Product Manager · AI Builder</p>
         <p class="hero-bio reveal d2">
           Fourteen years sitting at the intersection of technology and business — as a <strong>developer who moved into product</strong>, a <strong>Scrum Master who shipped real systems</strong>, and a <strong>Product Manager who never forgot how the code works.</strong> Now I bring all of that to organisations that need more than just advice.
@@ -360,7 +357,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
           <a href="#expertise" class="btn-ghost">See My Expertise</a>
         </div>
         <div class="hero-roles reveal d4">
-          <!-- ✅ CHANGED: Developer first, removed Fractional CTO, added AI App Builder -->
           <span class="role-pill">Developer</span>
           <span class="role-pill">Agile Coach</span>
           <span class="role-pill">Scrum Master</span>
@@ -385,18 +381,15 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
               <div class="stat-l">Projects Delivered</div>
             </div>
             <div class="stat-b">
-              <!-- ✅ CHANGED: "Roles Mastered" count updated to reflect broader roles -->
               <div class="stat-n">5<span style="color:var(--gold)">×</span></div>
               <div class="stat-l">Disciplines Mastered</div>
             </div>
             <div class="stat-b">
-              <!-- ✅ CHANGED: "AI Platform in Build" → "AI App Live" -->
               <div class="stat-n"><span style="color:var(--gold)">1</span></div>
               <div class="stat-l">AI App — Live Now</div>
             </div>
           </div>
           <div class="ideal-mini">
-            <!-- ✅ CHANGED: "Currently Building" → "Live Now" with teal colour -->
             <p class="ideal-mini-tag">✅ Live Now</p>
             <p class="ideal-mini-title">IDEAL Platform</p>
             <p class="ideal-mini-desc">AI-powered adaptive learning app — live and serving learners now</p>
@@ -411,7 +404,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
 
 <div class="divider"></div>
 
-<!-- EXPERTISE -->
 <section id="expertise" class="exp-section">
   <div class="wrap">
     <div class="exp-grid">
@@ -438,7 +430,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
           </div>
           <div class="exp-item reveal d4">
             <span class="exp-num">03</span>
-            <!-- ✅ CHANGED: "Technical Leadership" → "Software Development" — more honest to who you are -->
             <div class="exp-content">
               <h3 class="exp-title">Software Development</h3>
               <p class="exp-desc">Full-stack development background that underpins everything. I can read your code, review your architecture, and make technology decisions with the confidence of someone who has actually built production systems.</p>
@@ -449,7 +440,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
             <span class="exp-num">04</span>
             <div class="exp-content">
               <h3 class="exp-title">AI & Automation Systems</h3>
-              <!-- ✅ CHANGED: IDEAL mentioned as live, not in development -->
               <p class="exp-desc">Building AI-native products — from chatbots and automated workflows to full adaptive learning platforms. IDEAL, my AI learning app, is live and in use — proof that I build production AI, not just demos.</p>
               <div class="exp-tags"><span class="exp-tag">AI Products</span><span class="exp-tag">Automation</span><span class="exp-tag">LLM Integration</span></div>
             </div>
@@ -463,7 +453,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
             <div class="tl-dot"></div>
             <p class="tl-year">Now</p>
             <p class="tl-role">Founder — Enshian Consulting</p>
-            <!-- ✅ CHANGED: IDEAL described as live -->
             <p class="tl-org">+ IDEAL AI App — Live</p>
             <p class="tl-desc">AI automation for local businesses · Corporate Agile training · Private IT consulting</p>
           </div>
@@ -494,7 +483,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- TRAINING -->
 <section id="training" class="training-section">
   <div class="wrap">
     <div class="training-center">
@@ -542,16 +530,13 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- IDEAL -->
 <section id="ideal" class="ideal-section">
   <div class="wrap">
     <div class="ideal-wrap">
       <div>
-        <!-- ✅ CHANGED: Badge now says "Live Now" not "Currently Building" -->
         <a href="https://ideal-frontend-2026.web.app/login" target="_blank" rel="noopener noreferrer" class="ideal-badge reveal">✅ Live Now — Try It</a>
         <h2 class="ideal-h2 reveal d1"><span>IDEAL</span> —<br/>The AI Learning App</h2>
         <p class="ideal-expand reveal d2">Inference Driven Engine for Adaptive Learning</p>
-        <!-- ✅ CHANGED: Entire description updated to reflect it's live -->
         <p class="ideal-desc reveal d3">
           IDEAL is a live AI application that personalises education at scale — adapting content, pace, and assessment to each individual learner in real time. It's not a concept or a side project. It's a shipped, working product. This is what I mean when I say I build things — I built IDEAL from idea to production, across every layer of the stack.
         </p>
@@ -581,7 +566,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
             <div class="icb-mod"><div class="icb-mod-ico">📋</div>Intelligent assessment engine</div>
             <div class="icb-mod"><div class="icb-mod-ico">🔗</div>Enterprise LMS integration layer</div>
           </div>
-          <!-- ✅ CHANGED: "In active development" → "Live · Serving learners now" -->
           <div class="icb-status"><span class="status-dot"></span>Live · Serving learners now</div>
         </div>
       </div>
@@ -589,17 +573,14 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- CONSULTING -->
 <section id="consulting" class="consulting-section">
   <div class="wrap">
     <span class="tag reveal">Private Consulting</span>
-    <!-- ✅ CHANGED: Entire section reframed — removed Fractional CTO, focus on IT consulting & product advisory -->
     <h2 class="c-h2 reveal d1">Senior IT expertise,<br/>without the full-time overhead</h2>
     <p class="c-sub reveal d2">Whether you need a hands-on product leader for a specific project, someone to fix a struggling delivery, or a senior technologist to advise on technology decisions — I embed and make things work.</p>
     <div class="c-grid">
       <div class="c-card reveal">
         <div class="c-ico">🧭</div>
-        <!-- ✅ CHANGED: "Fractional CTO" → "IT Project Consulting" -->
         <h3 class="c-title">IT Project Consulting</h3>
         <p class="c-desc">Private, hands-on consulting for technology projects. Architecture decisions, team structure, vendor selection, delivery planning — senior guidance at the point you need it most.</p>
         <div class="c-tags"><span class="c-tag">Tech Strategy</span><span class="c-tag">Architecture</span><span class="c-tag">Team Structure</span></div>
@@ -620,7 +601,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
     <div class="c-bottom reveal">
       <div style="font-size:2rem">💼</div>
       <div class="c-bottom-text">
-        <!-- ✅ CHANGED: Removed "Fractional CTO" from engagement formats -->
         <h3>Engagement formats: Monthly retainer · Fixed-term contract · Advisory</h3>
         <p>Flexible engagements designed to fit your budget and timeline. Starting conversations are always free.</p>
       </div>
@@ -629,14 +609,13 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about" class="about-section">
   <div class="wrap">
     <div class="about-wrap">
       <div>
         <div class="about-photo reveal" role="img" aria-label="Enshian - IT Product Leader">
-        <img src="photo.jpg" alt="Sudheer Depally - IT Product Leader" style="width:100%;height:100%;object-fit:cover;" />
-      </div>
+          <img src="photo.jpg" alt="Sudheer Depally - IT Product Leader" style="width:100%;height:100%;object-fit:cover;" />
+        </div>
         <div class="about-badge reveal d1">
           <span style="width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite;display:inline-block"></span>
           &nbsp;Available for new work
@@ -650,12 +629,10 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
         </blockquote>
         <div class="about-body reveal d3">
           <p>I started as a software developer — which means every product decision I make is grounded in understanding what's technically feasible, what creates debt, and what will actually scale. I moved into Scrum Master and Agile coaching roles, spending years learning how high-performing teams actually work (and why most teams don't). Then into product management, where I owned roadmaps, P&Ls, and stakeholder relationships at enterprise level.</p>
-          <!-- ✅ CHANGED: About body updated — Fractional CTO removed, IDEAL described as live -->
           <p>Today I run Enshian Consulting — applying that experience to help local businesses grow with AI and automation, while training corporate teams in Agile, and taking on private IT consulting engagements where a senior technologist makes the difference between a project that ships and one that doesn't.</p>
           <p>I also built and launched <strong>IDEAL</strong> — a live AI-powered adaptive learning application — because the best way to prove you can build something is to actually build it and put it in front of real users.</p>
         </div>
         <div class="skills-wrap reveal d4">
-          <!-- ✅ CHANGED: Removed "Fractional CTO" skill tag, added "AI App Dev" -->
           <span class="skill-tag">Product Management</span>
           <span class="skill-tag">Scrum Master</span>
           <span class="skill-tag">Agile Coaching</span>
@@ -675,7 +652,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="contact-section">
   <div class="wrap">
     <div class="contact-wrap">
@@ -692,7 +668,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
           <div class="ci">
             <div class="ci-ico">🌐</div>
             <div><p style="font-size:.85rem;color:var(--text-2)">Also building AI systems for local businesses → <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Enshian Consulting →</a></p></div>
-          </div>
           </div>
           <div class="ci">
             <div class="ci-ico">📍</div>
@@ -712,7 +687,6 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
           </div>
           <div class="fg">
             <label class="fl" for="fs">What are you looking for?</label>
-            <!-- ✅ CHANGED: Removed "Fractional CTO" option, replaced with "IT Project Consulting" -->
             <select class="fi" id="fs" style="cursor:pointer">
               <option value="">Select a service…</option>
               <option>Agile / Scrum Training</option>
@@ -741,19 +715,17 @@ footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padd
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="foot-in">
       <div class="foot-logo">
         <div class="foot-mark">E</div>
-        <!-- ✅ CHANGED: removed Fractional CTO from footer -->
         <span class="foot-name">Sudheer Depally · Product Leader · Agile Coach · AI Builder</span>
       </div>
-      <<p class="foot-copy">© <span id="yr"></span> Enshian. Also helping local businesses grow → <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer">Enshian Consulting</a></p>
+      <p class="foot-copy">© <span id="yr"></span> Enshian. Also helping local businesses grow → <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer">Enshian Consulting</a></p>
       <div class="foot-socials">
         <a href="#" class="soc" aria-label="LinkedIn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 11 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
         <a href="#" class="soc" aria-label="X / Twitter">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -819,29 +791,30 @@ form.addEventListener('submit', e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showErr('Please enter a valid email.'); return; }
   btn.disabled = true; btn.textContent = 'Sending…';
   const formData = {
-  name:         document.getElementById('fn').value.trim(),
-  organisation: document.getElementById('fo').value.trim(),
-  email:        document.getElementById('fe').value.trim(),
-  phone:        document.getElementById('fp').value.trim(),
-  service:      document.getElementById('fs').value,
-  message:      document.getElementById('fm').value.trim()
-};
+    name:         document.getElementById('fn').value.trim(),
+    organisation: document.getElementById('fo').value.trim(),
+    email:        document.getElementById('fe').value.trim(),
+    phone:        document.getElementById('fp').value.trim(),
+    service:      document.getElementById('fs').value,
+    message:      document.getElementById('fm').value.trim()
+  };
 
-fetch('https://script.google.com/macros/s/AKfycbxBlxUfxE9g5t3zuvRdVYm4xvMP3_OeCIBk-L2lLQvIKRpCUycScXtl3D3h6-8Q4_mV/exec', {
-  method: 'POST',
-  body: JSON.stringify(formData)
-})
-.then(() => {
-  form.style.display = 'none';
-  suc.classList.add('show');
-  form.reset();
-})
-.catch(() => {
-  showErr('Something went wrong. Please try WhatsApp instead.');
-  btn.disabled = false;
-  btn.textContent = 'Send My Enquiry →';
+  fetch('https://script.google.com/macros/s/AKfycbxBlxUfxE9g5t3zuvRdVYm4xvMP3_OeCIBk-L2lLQvIKRpCUycScXtl3D3h6-8Q4_mV/exec', {
+    method: 'POST',
+    body: JSON.stringify(formData)
+  })
+  .then(() => {
+    form.style.display = 'none';
+    suc.classList.add('show');
+    form.reset();
+  })
+  .catch(() => {
+    showErr('Something went wrong. Please try WhatsApp instead.');
+    btn.disabled = false;
+    btn.textContent = 'Send My Enquiry →';
+  });
 });
-});
+
 function showErr(msg) {
   document.querySelector('.form-err')?.remove();
   const p = document.createElement('p');
