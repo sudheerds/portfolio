@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sudheer Depally — IT Product Leader, Agile Coach & AI Builder</title>
+<meta name="description" content="14-year IT Product Leader, Agile Coach, Scrum Master, Product Manager, and Developer. Corporate training, private consulting, and creator of IDEAL — a live AI adaptive learning platform." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg:       #F9F6F0;
+  --bg-2:     #F0EBE1;
+  --bg-card:  #FFFFFF;
+  --bg-dark:  #1A1612;
+  --border:   rgba(30,20,10,0.09);
+  --border-a: rgba(180,120,40,0.3);
+  --text-1:   #1A1410;
+  --text-2:   #5C4E3A;
+  --text-3:   #9A8870;
+  --gold:     #C4821A;
+  --gold-l:   #E8A832;
+  --gold-d:   rgba(196,130,26,0.12);
+  --gold-g:   rgba(196,130,26,0.25);
+  --teal:     #0E7C6E;
+  --teal-d:   rgba(14,124,110,0.1);
+  --ink:      #1A1410;
+  --nav:      rgba(249,246,240,0.94);
+  --r-sm:5px;--r-md:12px;--r-lg:20px;--r-xl:28px;
+  --fh:'Lora',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+  --ease:0.22s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg:#13100C;--bg-2:#1C1710;--bg-card:#211C15;--bg-dark:#0A0806;
+  --border:rgba(255,220,150,0.08);--border-a:rgba(196,130,26,0.28);
+  --text-1:#F5ECD8;--text-2:#A8926E;--text-3:#6B5840;
+  --gold:#E8A832;--gold-l:#F5C842;
+  --gold-d:rgba(232,168,50,0.1);--gold-g:rgba(232,168,50,0.22);
+  --teal:#1AA896;--teal-d:rgba(26,168,150,0.1);
+  --ink:#F5ECD8;--nav:rgba(19,16,12,0.94);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16.5px}
+body{font-family:var(--fb);background:var(--bg);color:var(--text-1);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--text-3);border-radius:3px}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.tag::before{content:'';width:16px;height:1.5px;background:var(--gold);border-radius:2px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1120px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:700;font-style:italic;font-size:15px;color:#fff;flex-shrink:0}
+.logo-wrap{display:flex;flex-direction:column;gap:1px}
+.logo-name{font-family:var(--fh);font-weight:600;font-size:.95rem;color:var(--text-1);line-height:1.1}
+.logo-role{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:6px 13px;font-size:.84rem;font-weight:500;color:var(--text-2);border-radius:5px;transition:all var(--ease)}
+.nav-links a:hover{color:var(--text-1);background:var(--border)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.theme-btn{width:34px;height:34px;border-radius:6px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all var(--ease)}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn-hire{padding:9px 20px;background:var(--gold);color:#fff;font-weight:700;font-size:.82rem;border-radius:6px;transition:all var(--ease);white-space:nowrap}
+.btn-hire:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 6px 20px var(--gold-g)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:34px;height:34px;align-items:center;justify-content:center;border-radius:6px;border:1px solid var(--border);background:var(--bg-card)}
+.hamburger span{width:15px;height:1.5px;background:var(--text-2);border-radius:2px}
+.mob-nav{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg-2);border-bottom:1px solid var(--border);padding:14px 28px 20px;z-index:99;flex-direction:column;gap:4px}
+.mob-nav.open{display:flex}
+.mob-nav a{padding:11px 13px;font-size:.9rem;font-weight:500;color:var(--text-2);border-radius:5px;transition:all var(--ease)}
+.mob-nav a:hover{color:var(--text-1);background:var(--border)}
+
+/* HERO */
+.hero{padding:130px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-10%;right:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(196,130,26,.07) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-5%;left:-5%;width:400px;height:400px;background:radial-gradient(circle,rgba(14,124,110,.05) 0%,transparent 65%);border-radius:50%;pointer-events:none}
+.hero-wrap{display:grid;grid-template-columns:1fr 340px;gap:64px;align-items:start}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.eyebrow-line{width:36px;height:1.5px;background:var(--gold)}
+.eyebrow-text{font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hero-h1{font-family:var(--fh);font-size:clamp(2.4rem,4.8vw,3.6rem);font-weight:700;line-height:1.1;color:var(--text-1);margin-bottom:10px}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-h1-sub{font-family:var(--fh);font-size:clamp(1.1rem,2vw,1.4rem);font-weight:400;font-style:italic;color:var(--text-2);margin-bottom:28px;line-height:1.4}
+.hero-bio{font-size:.9875rem;color:var(--text-2);line-height:1.82;max-width:560px;margin-bottom:36px;font-weight:400}
+.hero-bio strong{color:var(--text-1);font-weight:600}
+.hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:var(--gold);color:#fff;font-weight:700;font-size:.9rem;border-radius:var(--r-sm);transition:all var(--ease);white-space:nowrap}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 28px var(--gold-g)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:1.5px solid var(--border);color:var(--text-1);font-weight:600;font-size:.88rem;border-radius:var(--r-sm);transition:all var(--ease);white-space:nowrap}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-roles{display:flex;flex-wrap:wrap;gap:8px}
+.role-pill{padding:6px 14px;background:var(--bg-2);border:1px solid var(--border);border-radius:100px;font-size:.78rem;font-weight:600;color:var(--text-2);transition:all var(--ease)}
+.role-pill:hover{border-color:var(--border-a);color:var(--gold)}
+
+/* Hero card */
+.hero-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 4px 40px rgba(0,0,0,.06)}
+.hcard-header{background:var(--gold);padding:22px 26px}
+.hcard-header h3{font-family:var(--fh);font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:3px}
+.hcard-header p{font-size:.78rem;color:rgba(255,255,255,.75);font-weight:400}
+.hcard-body{padding:22px 24px}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.stat-b{padding:14px;background:var(--bg-2);border-radius:var(--r-sm);border:1px solid var(--border);text-align:center}
+.stat-n{font-family:var(--fh);font-size:1.8rem;font-weight:700;color:var(--text-1);line-height:1;margin-bottom:4px}
+.stat-n span{color:var(--gold)}
+.stat-l{font-size:.68rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;font-weight:600;line-height:1.3}
+.ideal-mini{background:var(--bg-2);border:1px solid var(--border-a);border-radius:var(--r-sm);padding:14px 16px}
+.ideal-mini-tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.ideal-mini-title{font-family:var(--fh);font-size:.95rem;font-weight:600;color:var(--text-1);margin-bottom:4px}
+.ideal-mini-desc{font-size:.78rem;color:var(--text-2);line-height:1.55}
+.hcard-cta{display:block;margin-top:16px;text-align:center;padding:11px;background:var(--gold-d);border:1px solid var(--border-a);border-radius:var(--r-sm);font-size:.82rem;font-weight:700;color:var(--gold);transition:all var(--ease)}
+.hcard-cta:hover{background:var(--gold);color:#fff}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+
+/* EXPERTISE */
+.exp-section{padding:88px 0}
+.exp-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.exp-list{display:flex;flex-direction:column;gap:2px;margin-top:36px}
+.exp-item{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-bottom:1px solid var(--border);transition:all var(--ease);cursor:default}
+.exp-item:last-child{border-bottom:none}
+.exp-item:hover .exp-num{color:var(--gold)}
+.exp-num{font-family:var(--fh);font-size:1rem;font-weight:700;color:var(--text-3);width:32px;flex-shrink:0;font-style:italic;transition:color var(--ease)}
+.exp-content{flex:1}
+.exp-title{font-family:var(--fh);font-size:1.1rem;font-weight:600;color:var(--text-1);margin-bottom:6px;line-height:1.3}
+.exp-desc{font-size:.875rem;color:var(--text-2);line-height:1.72}
+.exp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.exp-tag{padding:3px 10px;background:var(--bg-2);border:1px solid var(--border);border-radius:100px;font-size:.7rem;font-weight:600;color:var(--text-3);letter-spacing:.04em}
+.exp-right{position:sticky;top:88px}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:7px;top:4px;bottom:4px;width:1.5px;background:linear-gradient(180deg,var(--gold),var(--border))}
+.tl-item{position:relative;padding-bottom:28px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-28px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg-card);border:2px solid var(--border);transition:all var(--ease)}
+.tl-item:first-child .tl-dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-d)}
+.tl-year{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.tl-role{font-family:var(--fh);font-size:.95rem;font-weight:600;color:var(--text-1);margin-bottom:3px}
+.tl-org{font-size:.8rem;color:var(--text-2);margin-bottom:5px}
+.tl-desc{font-size:.8rem;color:var(--text-3);line-height:1.6}
+
+/* TRAINING */
+.training-section{padding:88px 0;background:var(--bg-2)}
+.training-center{text-align:center;max-width:580px;margin:0 auto 52px}
+.training-h2{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:var(--text-1);margin-bottom:14px}
+.training-sub{font-size:.975rem;color:var(--text-2);line-height:1.8}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:32px}
+.course-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;transition:all .4s ease}
+.course-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border);transition:background var(--ease)}
+.course-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);border-color:var(--border-a)}
+.course-card:hover::before{background:var(--gold)}
+.course-ico{font-size:2rem;margin-bottom:16px}
+.course-title{font-family:var(--fh);font-size:1.05rem;font-weight:600;color:var(--text-1);margin-bottom:8px;line-height:1.3}
+.course-desc{font-size:.84rem;color:var(--text-2);line-height:1.7;margin-bottom:14px}
+.course-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:3px 9px;background:var(--gold-d);border-radius:100px;font-size:.68rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.format-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-md);padding:20px;text-align:center;transition:all var(--ease)}
+.format-item:hover{border-color:var(--border-a)}
+.format-ico{font-size:1.6rem;margin-bottom:8px}
+.format-title{font-weight:700;font-size:.88rem;color:var(--text-1);margin-bottom:4px}
+.format-desc{font-size:.78rem;color:var(--text-2);line-height:1.55}
+
+/* IDEAL */
+.ideal-section{padding:88px 0}
+.ideal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ideal-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;background:rgba(14,124,110,.1);border:1px solid rgba(14,124,110,.25);border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:20px}
+.ideal-h2{font-family:var(--fh);font-size:clamp(2rem,3.8vw,2.8rem);font-weight:700;line-height:1.1;color:var(--text-1);margin-bottom:12px}
+.ideal-h2 span{color:var(--teal);font-style:italic}
+.ideal-expand{font-size:.82rem;color:var(--text-3);letter-spacing:.04em;margin-bottom:20px;font-weight:500}
+.ideal-desc{font-size:.9375rem;color:var(--text-2);line-height:1.82;margin-bottom:28px}
+.ideal-pillars{display:flex;flex-direction:column;gap:10px}
+.pillar{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);transition:all var(--ease)}
+.pillar:hover{border-color:rgba(14,124,110,.25)}
+.pillar-ico{width:32px;height:32px;background:var(--teal-d);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.pillar-text h4{font-weight:600;font-size:.875rem;color:var(--text-1);margin-bottom:2px}
+.pillar-text p{font-size:.78rem;color:var(--text-2);line-height:1.55}
+.ideal-visual{position:relative}
+.ideal-card-big{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:36px;box-shadow:0 8px 48px rgba(0,0,0,.07);position:relative;overflow:hidden}
+.ideal-card-big::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,var(--teal-d) 0%,transparent 70%);border-radius:50%}
+.icb-logo{font-family:var(--fh);font-size:2.5rem;font-weight:700;color:var(--teal);letter-spacing:-.03em;margin-bottom:6px;font-style:italic}
+.icb-full{font-size:.75rem;font-weight:600;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.icb-modules{display:flex;flex-direction:column;gap:8px}
+.icb-mod{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-2);border-radius:6px;font-size:.82rem;color:var(--text-2)}
+.icb-mod-ico{width:24px;height:24px;background:var(--teal-d);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.icb-status{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:rgba(14,124,110,.12);border:1px solid rgba(14,124,110,.25);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--teal);margin-top:18px}
+.status-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* CONSULTING */
+.consulting-section{padding:88px 0;background:var(--bg-dark)}
+.consulting-section .tag::before{background:var(--gold)}
+.consulting-section .tag{color:var(--gold)}
+.c-h2{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;line-height:1.15;color:#F5ECD8;margin-bottom:14px}
+.c-sub{font-size:.975rem;color:#A8926E;line-height:1.8;max-width:520px;margin-bottom:52px}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.c-card{background:rgba(255,220,150,.04);border:1px solid rgba(255,220,150,.08);border-radius:var(--r-lg);padding:28px;transition:all .4s ease;position:relative;overflow:hidden}
+.c-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background var(--ease)}
+.c-card:hover{border-color:rgba(196,130,26,.25);transform:translateY(-4px);background:rgba(255,220,150,.07)}
+.c-card:hover::before{background:var(--gold)}
+.c-ico{font-size:2rem;margin-bottom:16px}
+.c-title{font-family:var(--fh);font-size:1.05rem;font-weight:600;color:#F5ECD8;margin-bottom:8px}
+.c-desc{font-size:.84rem;color:#A8926E;line-height:1.72;margin-bottom:14px}
+.c-tags{display:flex;flex-wrap:wrap;gap:5px}
+.c-tag{padding:3px 9px;background:rgba(196,130,26,.12);border-radius:100px;font-size:.68rem;font-weight:700;color:var(--gold);letter-spacing:.04em}
+.c-bottom{margin-top:40px;padding:28px;background:rgba(255,220,150,.04);border:1px solid rgba(255,220,150,.08);border-radius:var(--r-lg);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.c-bottom-text h3{font-family:var(--fh);font-weight:600;font-size:1.1rem;color:#F5ECD8;margin-bottom:6px}
+.c-bottom-text p{font-size:.875rem;color:#A8926E;line-height:1.65}
+.c-bottom-btn{margin-left:auto;flex-shrink:0;padding:11px 24px;background:var(--gold);color:#fff;font-weight:700;font-size:.85rem;border-radius:6px;transition:all var(--ease);white-space:nowrap}
+.c-bottom-btn:hover{background:var(--gold-l);transform:translateY(-1px)}
+
+/* ABOUT */
+.about-section{padding:88px 0}
+.about-wrap{display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start}
+.about-photo{width:220px;height:220px;border-radius:50%;background:var(--bg-2);border:3px solid var(--border-a);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:0 auto 20px;box-shadow:0 0 0 8px var(--gold-d)}
+.about-photo svg{fill:var(--text-3);width:130px;opacity:.35}
+.about-badge{text-align:center}
+.a-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;background:var(--gold-d);border:1px solid var(--border-a);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--gold)}
+.about-right .tag{margin-bottom:10px}
+.about-h2{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.5rem);font-weight:700;line-height:1.15;color:var(--text-1);margin-bottom:20px}
+.about-quote{font-family:var(--fh);font-size:1.1rem;font-style:italic;color:var(--text-1);border-left:2.5px solid var(--gold);padding-left:20px;margin-bottom:24px;line-height:1.65}
+.about-body{font-size:.9375rem;color:var(--text-2);line-height:1.82;margin-bottom:28px}
+.about-body p+p{margin-top:14px}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.skill-tag{padding:5px 13px;background:var(--bg-2);border:1px solid var(--border);border-radius:5px;font-size:.72rem;font-weight:700;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;transition:all var(--ease)}
+.skill-tag:hover{border-color:var(--border-a);color:var(--gold)}
+
+/* CONTACT */
+.contact-section{padding:88px 0;background:var(--bg-2)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.contact-h2{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.5rem);font-weight:700;line-height:1.15;color:var(--text-1);margin-bottom:14px}
+.contact-tagline{font-family:var(--fh);font-size:1.2rem;font-style:italic;color:var(--gold);margin-bottom:18px;line-height:1.3}
+.contact-desc{font-size:.9375rem;color:var(--text-2);line-height:1.8;margin-bottom:28px}
+.cinfo{display:flex;flex-direction:column;gap:11px}
+.ci{display:flex;align-items:center;gap:12px;font-size:.84rem;color:var(--text-2)}
+.ci-ico{width:34px;height:34px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:all var(--ease)}
+.ci:hover .ci-ico{border-color:var(--border-a);background:var(--gold-d)}
+.wa{color:var(--gold);font-weight:600}
+.form-box{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:36px;box-shadow:0 4px 32px rgba(0,0,0,.06);position:relative;overflow:hidden}
+.form-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.fg:last-of-type{margin-bottom:22px}
+.fl{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3)}
+.fi,.ft{padding:12px 15px;background:var(--bg-2);border:1.5px solid var(--border);border-radius:6px;font-family:var(--fb);font-size:.975rem;font-weight:400;color:var(--text-1);outline:none;transition:all var(--ease);width:100%}
+.fi::placeholder,.ft::placeholder{color:var(--text-3)}
+.fi:focus,.ft:focus{border-color:var(--gold);background:var(--bg-card);box-shadow:0 0 0 3px var(--gold-d)}
+.ft{resize:vertical;min-height:96px;line-height:1.6}
+.btn-submit{width:100%;padding:13px;background:var(--gold);color:#fff;font-family:var(--fb);font-size:.95rem;font-weight:700;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--ease)}
+.btn-submit:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 8px 24px var(--gold-g)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.form-success{display:none;flex-direction:column;align-items:center;text-align:center;padding:36px 16px;gap:14px}
+.form-success.show{display:flex}
+.suc-ico{width:56px;height:56px;background:var(--gold-d);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
+.suc-title{font-family:var(--fh);font-weight:700;font-size:1.15rem;color:var(--text-1)}
+.suc-sub{font-size:.875rem;color:var(--text-2);line-height:1.65}
+
+/* FOOTER */
+footer{background:var(--bg-dark);border-top:1px solid rgba(255,220,150,.07);padding:36px 0 28px}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-logo{display:flex;align-items:center;gap:10px}
+.foot-mark{width:30px;height:30px;background:var(--gold);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-style:italic;font-weight:700;font-size:13px;color:#fff}
+.foot-name{font-size:.85rem;font-weight:600;color:#A8926E}
+.foot-copy{font-size:.77rem;color:#6B5840;text-align:center}
+.foot-copy a{color:var(--gold);transition:opacity var(--ease)}
+.foot-copy a:hover{opacity:.7}
+.foot-socials{display:flex;gap:7px}
+.soc{width:32px;height:32px;background:rgba(255,220,150,.05);border:1px solid rgba(255,220,150,.08);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#6B5840;transition:all var(--ease)}
+.soc:hover{border-color:rgba(196,130,26,.3);color:var(--gold);background:rgba(196,130,26,.1)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-wrap,.exp-grid,.ideal-wrap,.about-wrap,.contact-wrap{grid-template-columns:1fr}
+  .hero-card,.ideal-visual{max-width:480px}
+  .exp-right{position:static}
+  .about-photo{width:160px;height:160px}
+}
+@media(max-width:768px){
+  .hero,.exp-section,.training-section,.ideal-section,.consulting-section,.about-section,.contact-section{padding:64px 0}
+  .nav-links,.btn-hire{display:none}
+  .hamburger{display:flex}
+  .courses-grid,.c-grid,.formats{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .foot-in{flex-direction:column;align-items:center;text-align:center}
+  .c-bottom{flex-direction:column;text-align:center}
+  .c-bottom-btn{margin:0}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:2rem}
+  .hero-ctas{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <a href="#home" class="logo">
+      <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer" class="logo-mark">E</a>
+      <div class="logo-wrap">
+        <span class="logo-name">Sudheer Depally</span>
+        <!-- ✅ CHANGED: removed Fractional CTO from nav subtitle -->
+        <span class="logo-role">IT Product Leader · Agile Coach · AI Builder</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#expertise">Expertise</a>
+      <a href="#training">Training</a>
+      <a href="#ideal">IDEAL</a>
+      <a href="#consulting">Consulting</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-r">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+      <a href="#contact" class="btn-hire">Work With Me →</a>
+      <button class="hamburger" id="hamBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#expertise"  onclick="closeNav()">Expertise</a>
+  <a href="#training"   onclick="closeNav()">Training</a>
+  <a href="#ideal"      onclick="closeNav()">IDEAL</a>
+  <a href="#consulting" onclick="closeNav()">Consulting</a>
+  <a href="#about"      onclick="closeNav()">About</a>
+  <a href="#contact"    onclick="closeNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="wrap">
+    <div class="hero-wrap">
+      <div>
+        <div class="hero-eyebrow reveal">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">IT Product Leader · 14 Years</span>
+        </div>
+        <h1 class="hero-h1 reveal d1">I build products.<br/>I lead teams.<br/>I <em>ship</em> real things.</h1>
+        <!-- ✅ CHANGED: removed Fractional CTO, added Developer back prominently -->
+        <p class="hero-h1-sub reveal d2">Developer · Agile Coach · Scrum Master · Product Manager · AI Builder</p>
+        <p class="hero-bio reveal d2">
+          Fourteen years sitting at the intersection of technology and business — as a <strong>developer who moved into product</strong>, a <strong>Scrum Master who shipped real systems</strong>, and a <strong>Product Manager who never forgot how the code works.</strong> Now I bring all of that to organisations that need more than just advice.
+        </p>
+        <div class="hero-ctas reveal d3">
+          <a href="#contact" class="btn-primary">Let's Work Together →</a>
+          <a href="#expertise" class="btn-ghost">See My Expertise</a>
+        </div>
+        <div class="hero-roles reveal d4">
+          <!-- ✅ CHANGED: Developer first, removed Fractional CTO, added AI App Builder -->
+          <span class="role-pill">Developer</span>
+          <span class="role-pill">Agile Coach</span>
+          <span class="role-pill">Scrum Master</span>
+          <span class="role-pill">Product Manager</span>
+          <span class="role-pill">AI App Builder</span>
+          <span class="role-pill">Corporate Trainer</span>
+        </div>
+      </div>
+      <div class="hero-card reveal d2">
+        <div class="hcard-header">
+          <h3>At a Glance</h3>
+          <p>14 years of building, leading, and shipping</p>
+        </div>
+        <div class="hcard-body">
+          <div class="stat-row">
+            <div class="stat-b">
+              <div class="stat-n"><span class="counter" data-target="14">0</span><span>+</span></div>
+              <div class="stat-l">Years in Product & Tech</div>
+            </div>
+            <div class="stat-b">
+              <div class="stat-n"><span class="counter" data-target="50">0</span><span>+</span></div>
+              <div class="stat-l">Projects Delivered</div>
+            </div>
+            <div class="stat-b">
+              <!-- ✅ CHANGED: "Roles Mastered" count updated to reflect broader roles -->
+              <div class="stat-n">5<span style="color:var(--gold)">×</span></div>
+              <div class="stat-l">Disciplines Mastered</div>
+            </div>
+            <div class="stat-b">
+              <!-- ✅ CHANGED: "AI Platform in Build" → "AI App Live" -->
+              <div class="stat-n"><span style="color:var(--gold)">1</span></div>
+              <div class="stat-l">AI App — Live Now</div>
+            </div>
+          </div>
+          <div class="ideal-mini">
+            <!-- ✅ CHANGED: "Currently Building" → "Live Now" with teal colour -->
+            <p class="ideal-mini-tag">✅ Live Now</p>
+            <p class="ideal-mini-title">IDEAL Platform</p>
+            <p class="ideal-mini-desc">AI-powered adaptive learning app — live and serving learners now</p>
+            <a href="https://ideal-frontend-2026.web.app/login" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:.75rem;font-weight:700;color:var(--teal)">Try IDEAL →</a>
+          </div>
+          <a href="#contact" class="hcard-cta">Enquire about training or consulting →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="exp-section">
+  <div class="wrap">
+    <div class="exp-grid">
+      <div>
+        <span class="tag reveal">Core Expertise</span>
+        <h2 class="reveal d1" style="font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:700;line-height:1.15;color:var(--text-1);margin-bottom:14px">Not a consultant<br/>who used to build things.<br/>A builder who consults.</h2>
+        <p class="reveal d2" style="font-size:.9375rem;color:var(--text-2);line-height:1.82;max-width:480px">The difference matters. Every recommendation I make is grounded in 14 years of actually writing code, running sprints, managing roadmaps, and shipping products under real constraints.</p>
+        <div class="exp-list">
+          <div class="exp-item reveal d2">
+            <span class="exp-num">01</span>
+            <div class="exp-content">
+              <h3 class="exp-title">Product Management</h3>
+              <p class="exp-desc">Discovery to delivery — roadmapping, OKRs, stakeholder alignment, backlog prioritisation, and go-to-market strategy. I've owned products from zero to scale.</p>
+              <div class="exp-tags"><span class="exp-tag">Roadmapping</span><span class="exp-tag">OKRs</span><span class="exp-tag">Discovery</span><span class="exp-tag">GTM</span></div>
+            </div>
+          </div>
+          <div class="exp-item reveal d3">
+            <span class="exp-num">02</span>
+            <div class="exp-content">
+              <h3 class="exp-title">Agile Delivery</h3>
+              <p class="exp-desc">Scrum, Kanban, SAFe — whatever fits your team. I've run hundreds of sprints, facilitated retrospectives that actually changed things, and fixed broken agile implementations.</p>
+              <div class="exp-tags"><span class="exp-tag">Scrum</span><span class="exp-tag">Kanban</span><span class="exp-tag">SAFe</span><span class="exp-tag">LeSS</span></div>
+            </div>
+          </div>
+          <div class="exp-item reveal d4">
+            <span class="exp-num">03</span>
+            <!-- ✅ CHANGED: "Technical Leadership" → "Software Development" — more honest to who you are -->
+            <div class="exp-content">
+              <h3 class="exp-title">Software Development</h3>
+              <p class="exp-desc">Full-stack development background that underpins everything. I can read your code, review your architecture, and make technology decisions with the confidence of someone who has actually built production systems.</p>
+              <div class="exp-tags"><span class="exp-tag">Full-Stack</span><span class="exp-tag">Web Apps</span><span class="exp-tag">Architecture</span><span class="exp-tag">APIs</span></div>
+            </div>
+          </div>
+          <div class="exp-item reveal d5">
+            <span class="exp-num">04</span>
+            <div class="exp-content">
+              <h3 class="exp-title">AI & Automation Systems</h3>
+              <!-- ✅ CHANGED: IDEAL mentioned as live, not in development -->
+              <p class="exp-desc">Building AI-native products — from chatbots and automated workflows to full adaptive learning platforms. IDEAL, my AI learning app, is live and in use — proof that I build production AI, not just demos.</p>
+              <div class="exp-tags"><span class="exp-tag">AI Products</span><span class="exp-tag">Automation</span><span class="exp-tag">LLM Integration</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-right reveal d2">
+        <p style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:24px">Career Timeline</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-year">Now</p>
+            <p class="tl-role">Founder — Enshian Consulting</p>
+            <!-- ✅ CHANGED: IDEAL described as live -->
+            <p class="tl-org">+ IDEAL AI App — Live</p>
+            <p class="tl-desc">AI automation for local businesses · Corporate Agile training · Private IT consulting</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-year">Senior Phase</p>
+            <p class="tl-role">Senior Product Manager</p>
+            <p class="tl-org">Enterprise & Product Companies</p>
+            <p class="tl-desc">Led cross-functional teams · Owned P&L for product lines · Managed enterprise clients</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-year">Mid Phase</p>
+            <p class="tl-role">Scrum Master & Agile Coach</p>
+            <p class="tl-org">Multiple Organisations</p>
+            <p class="tl-desc">Facilitated 200+ sprints · Trained teams on Agile frameworks · Improved delivery velocity</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-year">Foundation</p>
+            <p class="tl-role">Software Developer</p>
+            <p class="tl-org">Technology Companies</p>
+            <p class="tl-desc">Full-stack development · Built products from scratch · The foundation of everything that followed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training" class="training-section">
+  <div class="wrap">
+    <div class="training-center">
+      <span class="tag reveal" style="justify-content:center">Corporate Training</span>
+      <h2 class="training-h2 reveal d1">Practical training that<br/>actually changes how teams work</h2>
+      <p class="training-sub reveal d2">Not slide-deck theory. Hands-on workshops grounded in real delivery experience — for development teams, product managers, and leadership.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <div class="course-ico">🏃</div>
+        <h3 class="course-title">Agile & Scrum Training</h3>
+        <p class="course-desc">From Scrum fundamentals to advanced sprint facilitation. Taught by someone who ran hundreds of sprints, not just passed a certification exam.</p>
+        <div class="course-chips"><span class="chip">Scrum</span><span class="chip">Sprint Planning</span><span class="chip">Retros</span><span class="chip">Backlog</span></div>
+      </div>
+      <div class="course-card reveal d1">
+        <div class="course-ico">📋</div>
+        <h3 class="course-title">Kanban & Flow Systems</h3>
+        <p class="course-desc">Visualise work, eliminate bottlenecks, and build sustainable delivery cadence. Practical Kanban for teams who need flow without the rigidity of Scrum.</p>
+        <div class="course-chips"><span class="chip">Kanban</span><span class="chip">WIP Limits</span><span class="chip">Flow</span><span class="chip">Metrics</span></div>
+      </div>
+      <div class="course-card reveal d2">
+        <div class="course-ico">📦</div>
+        <h3 class="course-title">Product Management</h3>
+        <p class="course-desc">For new PMs and sharpening experienced ones. Discovery, roadmapping, prioritisation, stakeholder management — the full stack of product thinking.</p>
+        <div class="course-chips"><span class="chip">Discovery</span><span class="chip">OKRs</span><span class="chip">Roadmaps</span><span class="chip">Prioritisation</span></div>
+      </div>
+    </div>
+    <div class="formats">
+      <div class="format-item reveal">
+        <div class="format-ico">🎯</div>
+        <p class="format-title">Half-Day Workshop</p>
+        <p class="format-desc">Intensive focused session on one framework or skill area. Ideal for team introduction or refreshers.</p>
+      </div>
+      <div class="format-item reveal d1">
+        <div class="format-ico">📅</div>
+        <p class="format-title">Full Training Programme</p>
+        <p class="format-desc">Multi-day curriculum with exercises, case studies, and real team application.</p>
+      </div>
+      <div class="format-item reveal d2">
+        <div class="format-ico">🔄</div>
+        <p class="format-title">Ongoing Coaching</p>
+        <p class="format-desc">Monthly retainer for embedded Agile coaching. I attend your ceremonies and help teams improve continuously.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEAL -->
+<section id="ideal" class="ideal-section">
+  <div class="wrap">
+    <div class="ideal-wrap">
+      <div>
+        <!-- ✅ CHANGED: Badge now says "Live Now" not "Currently Building" -->
+        <a href="https://ideal-frontend-2026.web.app/login" target="_blank" rel="noopener noreferrer" class="ideal-badge reveal">✅ Live Now — Try It</a>
+        <h2 class="ideal-h2 reveal d1"><span>IDEAL</span> —<br/>The AI Learning App</h2>
+        <p class="ideal-expand reveal d2">Inference Driven Engine for Adaptive Learning</p>
+        <!-- ✅ CHANGED: Entire description updated to reflect it's live -->
+        <p class="ideal-desc reveal d3">
+          IDEAL is a live AI application that personalises education at scale — adapting content, pace, and assessment to each individual learner in real time. It's not a concept or a side project. It's a shipped, working product. This is what I mean when I say I build things — I built IDEAL from idea to production, across every layer of the stack.
+        </p>
+        <div class="ideal-pillars reveal d3">
+          <div class="pillar">
+            <div class="pillar-ico">🧠</div>
+            <div class="pillar-text"><h4>Adaptive Learning Engine</h4><p>AI that adjusts difficulty, content type, and learning path based on individual performance patterns</p></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-ico">📊</div>
+            <div class="pillar-text"><h4>Inference-Based Assessment</h4><p>Continuous, low-friction assessment that understands what a learner knows — not just what they answered</p></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-ico">⚡</div>
+            <div class="pillar-text"><h4>Built for Scale</h4><p>Architected from day one to handle thousands of concurrent learners with personalised experiences</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="ideal-visual reveal d2">
+        <div class="ideal-card-big">
+          <p class="icb-logo">IDEAL</p>
+          <p class="icb-full">Inference Driven Engine for Adaptive Learning</p>
+          <div class="icb-modules">
+            <div class="icb-mod"><div class="icb-mod-ico">🎓</div>Adaptive content delivery system</div>
+            <div class="icb-mod"><div class="icb-mod-ico">📈</div>Real-time learner performance tracking</div>
+            <div class="icb-mod"><div class="icb-mod-ico">🤖</div>LLM-powered tutoring assistant</div>
+            <div class="icb-mod"><div class="icb-mod-ico">📋</div>Intelligent assessment engine</div>
+            <div class="icb-mod"><div class="icb-mod-ico">🔗</div>Enterprise LMS integration layer</div>
+          </div>
+          <!-- ✅ CHANGED: "In active development" → "Live · Serving learners now" -->
+          <div class="icb-status"><span class="status-dot"></span>Live · Serving learners now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING -->
+<section id="consulting" class="consulting-section">
+  <div class="wrap">
+    <span class="tag reveal">Private Consulting</span>
+    <!-- ✅ CHANGED: Entire section reframed — removed Fractional CTO, focus on IT consulting & product advisory -->
+    <h2 class="c-h2 reveal d1">Senior IT expertise,<br/>without the full-time overhead</h2>
+    <p class="c-sub reveal d2">Whether you need a hands-on product leader for a specific project, someone to fix a struggling delivery, or a senior technologist to advise on technology decisions — I embed and make things work.</p>
+    <div class="c-grid">
+      <div class="c-card reveal">
+        <div class="c-ico">🧭</div>
+        <!-- ✅ CHANGED: "Fractional CTO" → "IT Project Consulting" -->
+        <h3 class="c-title">IT Project Consulting</h3>
+        <p class="c-desc">Private, hands-on consulting for technology projects. Architecture decisions, team structure, vendor selection, delivery planning — senior guidance at the point you need it most.</p>
+        <div class="c-tags"><span class="c-tag">Tech Strategy</span><span class="c-tag">Architecture</span><span class="c-tag">Team Structure</span></div>
+      </div>
+      <div class="c-card reveal d1">
+        <div class="c-ico">🚀</div>
+        <h3 class="c-title">Product Leadership</h3>
+        <p class="c-desc">Embedded product direction for teams that need a senior PM without the full-time cost. Roadmap ownership, stakeholder alignment, and delivery accountability.</p>
+        <div class="c-tags"><span class="c-tag">Roadmap</span><span class="c-tag">Stakeholders</span><span class="c-tag">OKRs</span></div>
+      </div>
+      <div class="c-card reveal d2">
+        <div class="c-ico">🔧</div>
+        <h3 class="c-title">IT Project Recovery</h3>
+        <p class="c-desc">For projects that have gone sideways. I diagnose what's broken, restructure the team and process, and get delivery back on track — fast.</p>
+        <div class="c-tags"><span class="c-tag">Rescue</span><span class="c-tag">Delivery</span><span class="c-tag">Process Fix</span></div>
+      </div>
+    </div>
+    <div class="c-bottom reveal">
+      <div style="font-size:2rem">💼</div>
+      <div class="c-bottom-text">
+        <!-- ✅ CHANGED: Removed "Fractional CTO" from engagement formats -->
+        <h3>Engagement formats: Monthly retainer · Fixed-term contract · Advisory</h3>
+        <p>Flexible engagements designed to fit your budget and timeline. Starting conversations are always free.</p>
+      </div>
+      <a href="#contact" class="c-bottom-btn">Start a Conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="wrap">
+    <div class="about-wrap">
+      <div>
+        <div class="about-photo reveal" role="img" aria-label="Enshian - IT Product Leader">
+        <img src="photo.jpg" alt="Sudheer Depally - IT Product Leader" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+        <div class="about-badge reveal d1">
+          <span style="width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite;display:inline-block"></span>
+          &nbsp;Available for new work
+        </div>
+      </div>
+      <div class="about-right">
+        <span class="tag reveal">About</span>
+        <h2 class="about-h2 reveal d1">14 years of building<br/>real things, not decks</h2>
+        <blockquote class="about-quote reveal d2">
+          "My unfair advantage is that I've been on every side of the table — I've written the code, run the sprints, owned the roadmap, and presented to the board. That breadth changes the quality of every decision."
+        </blockquote>
+        <div class="about-body reveal d3">
+          <p>I started as a software developer — which means every product decision I make is grounded in understanding what's technically feasible, what creates debt, and what will actually scale. I moved into Scrum Master and Agile coaching roles, spending years learning how high-performing teams actually work (and why most teams don't). Then into product management, where I owned roadmaps, P&Ls, and stakeholder relationships at enterprise level.</p>
+          <!-- ✅ CHANGED: About body updated — Fractional CTO removed, IDEAL described as live -->
+          <p>Today I run Enshian Consulting — applying that experience to help local businesses grow with AI and automation, while training corporate teams in Agile, and taking on private IT consulting engagements where a senior technologist makes the difference between a project that ships and one that doesn't.</p>
+          <p>I also built and launched <strong>IDEAL</strong> — a live AI-powered adaptive learning application — because the best way to prove you can build something is to actually build it and put it in front of real users.</p>
+        </div>
+        <div class="skills-wrap reveal d4">
+          <!-- ✅ CHANGED: Removed "Fractional CTO" skill tag, added "AI App Dev" -->
+          <span class="skill-tag">Product Management</span>
+          <span class="skill-tag">Scrum Master</span>
+          <span class="skill-tag">Agile Coaching</span>
+          <span class="skill-tag">Kanban</span>
+          <span class="skill-tag">SAFe</span>
+          <span class="skill-tag">Web Development</span>
+          <span class="skill-tag">AI / LLMs</span>
+          <span class="skill-tag">AI App Dev</span>
+          <span class="skill-tag">Automation</span>
+          <span class="skill-tag">OKRs</span>
+          <span class="skill-tag">Roadmapping</span>
+          <span class="skill-tag">Team Leadership</span>
+          <span class="skill-tag">IT Consulting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <span class="tag reveal">Get In Touch</span>
+        <h2 class="contact-h2 reveal d1">Let's build something<br/>worth building</h2>
+        <p class="contact-tagline reveal d2">Training, consulting, or collaboration — I'm open to all three.</p>
+        <p class="contact-desc reveal d3">Whether you're looking for Agile training for your team, a senior technologist for a project, or a technical co-thinker — tell me what you need and I'll tell you if I can help.</p>
+        <div class="cinfo reveal d3">
+          <div class="ci">
+            <div class="ci-ico">💬</div>
+            <div><p style="font-size:.74rem;color:var(--text-3);margin-bottom:2px">WhatsApp</p><a href="https://wa.me/918886241188" class="wa" target="_blank" rel="noopener noreferrer">+918886241188</a></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">🌐</div>
+            <div><p style="font-size:.85rem;color:var(--text-2)">Also building AI systems for local businesses → <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Enshian Consulting →</a></p></div>
+          </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">📍</div>
+            <div><p style="font-size:.85rem;color:var(--text-2)">Hyderabad, India · Remote worldwide</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-box reveal d2">
+        <form id="cForm" novalidate>
+          <div class="form-row">
+            <div class="fg"><label class="fl" for="fn">Your Name *</label><input class="fi" type="text" id="fn" placeholder="e.g. Arjun Mehta" required /></div>
+            <div class="fg"><label class="fl" for="fo">Organisation</label><input class="fi" type="text" id="fo" placeholder="e.g. TechCorp India" /></div>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label class="fl" for="fe">Email *</label><input class="fi" type="email" id="fe" placeholder="you@company.com" required /></div>
+            <div class="fg"><label class="fl" for="fp">Phone</label><input class="fi" type="tel" id="fp" placeholder="+91 98765 43210" /></div>
+          </div>
+          <div class="fg">
+            <label class="fl" for="fs">What are you looking for?</label>
+            <!-- ✅ CHANGED: Removed "Fractional CTO" option, replaced with "IT Project Consulting" -->
+            <select class="fi" id="fs" style="cursor:pointer">
+              <option value="">Select a service…</option>
+              <option>Agile / Scrum Training</option>
+              <option>Product Management Training</option>
+              <option>Kanban Training</option>
+              <option>IT Project Consulting</option>
+              <option>Product Leadership Consulting</option>
+              <option>IT Project Recovery</option>
+              <option>IDEAL Platform — Early Access</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl" for="fm">Tell me more *</label>
+            <textarea class="ft" id="fm" placeholder="e.g. We have a 12-person dev team that's struggling with delivery. We need Scrum training and possibly ongoing coaching for 3 months..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="subBtn">Send My Enquiry →</button>
+        </form>
+        <div class="form-success" id="fSuc">
+          <div class="suc-ico">✓</div>
+          <p class="suc-title">Message received!</p>
+          <p class="suc-sub">Thank you for reaching out. I'll review your message and reply within 24 hours with thoughts and next steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-logo">
+        <div class="foot-mark">E</div>
+        <!-- ✅ CHANGED: removed Fractional CTO from footer -->
+        <span class="foot-name">Sudheer Depally · Product Leader · Agile Coach · AI Builder</span>
+      </div>
+      <<p class="foot-copy">© <span id="yr"></span> Enshian. Also helping local businesses grow → <a href="https://sudheerds.github.io/ec/" target="_blank" rel="noopener noreferrer">Enshian Consulting</a></p>
+      <div class="foot-socials">
+        <a href="#" class="soc" aria-label="LinkedIn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" class="soc" aria-label="X / Twitter">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://wa.me/918886241188" class="soc" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const html = document.documentElement;
+const tb = document.getElementById('themeBtn');
+let dark = false;
+tb.addEventListener('click', () => {
+  dark = !dark;
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  tb.textContent = dark ? '☀️' : '🌙';
+});
+
+const hb = document.getElementById('hamBtn');
+const mn = document.getElementById('mobNav');
+hb.addEventListener('click', () => { const o = mn.classList.toggle('open'); hb.setAttribute('aria-expanded', o); });
+function closeNav() { mn.classList.remove('open'); hb.setAttribute('aria-expanded','false'); }
+document.addEventListener('click', e => { if (!hb.contains(e.target) && !mn.contains(e.target)) closeNav(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); ro.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+function animCount(el) {
+  const t = parseInt(el.dataset.target);
+  const s = performance.now();
+  const tick = now => {
+    const p = Math.min((now - s) / 1400, 1);
+    el.textContent = Math.floor((1 - Math.pow(1-p,3)) * t);
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = t;
+  };
+  requestAnimationFrame(tick);
+}
+const sr = document.querySelector('.stat-row');
+if (sr) {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.counter[data-target]').forEach(animCount); } });
+  }, { threshold: 0.3 }).observe(sr);
+}
+
+const form = document.getElementById('cForm');
+const btn  = document.getElementById('subBtn');
+const suc  = document.getElementById('fSuc');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const n  = document.getElementById('fn').value.trim();
+  const em = document.getElementById('fe').value.trim();
+  const m  = document.getElementById('fm').value.trim();
+  if (!n || !em || !m) { showErr('Please fill in all required fields.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showErr('Please enter a valid email.'); return; }
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const formData = {
+  name:         document.getElementById('fn').value.trim(),
+  organisation: document.getElementById('fo').value.trim(),
+  email:        document.getElementById('fe').value.trim(),
+  phone:        document.getElementById('fp').value.trim(),
+  service:      document.getElementById('fs').value,
+  message:      document.getElementById('fm').value.trim()
+};
+
+fetch('https://script.google.com/macros/s/AKfycbxBlxUfxE9g5t3zuvRdVYm4xvMP3_OeCIBk-L2lLQvIKRpCUycScXtl3D3h6-8Q4_mV/exec', {
+  method: 'POST',
+  body: JSON.stringify(formData)
+})
+.then(() => {
+  form.style.display = 'none';
+  suc.classList.add('show');
+  form.reset();
+})
+.catch(() => {
+  showErr('Something went wrong. Please try WhatsApp instead.');
+  btn.disabled = false;
+  btn.textContent = 'Send My Enquiry →';
+});
+});
+function showErr(msg) {
+  document.querySelector('.form-err')?.remove();
+  const p = document.createElement('p');
+  p.className = 'form-err';
+  p.textContent = msg;
+  p.style.cssText = 'color:#C4821A;font-size:.8rem;margin-bottom:10px;padding:9px 13px;background:rgba(196,130,26,.08);border:1px solid rgba(196,130,26,.2);border-radius:5px';
+  btn.before(p);
+  setTimeout(() => p.remove(), 4000);
+}
+</script>
+</body>
+</html>
